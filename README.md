@@ -2,6 +2,12 @@
 
 A full-stack web portal that connects **Albukhary International University (AIU)** alumni with the university and with each other. Alumni can find jobs, register for events and read announcements; administrators manage all content from a dashboard.
 
+![AIU Alumni Portal home page](screenshots/home.png)
+
+| Login | About |
+|---|---|
+| ![Login page](screenshots/login.png) | ![About page](screenshots/about.png) |
+
 Group project for **CCC2133, CCC2143 and CDE2223** (Project-Based Learning), demonstrated at a university exhibition. Team repository: [NAYPAINGOO/Project-based-Learning-Project](https://github.com/NAYPAINGOO/Project-based-Learning-Project).
 
 ## Features
@@ -49,12 +55,16 @@ The app uses a MySQL database named `aiu_alumni_portal` with these tables:
 ```
 
 ## How to Run Locally
-1. Install [XAMPP](https://www.apachefriends.org/) (Apache + PHP + MySQL).
-2. Copy this folder into `xampp/htdocs/`.
-3. Start **Apache** and **MySQL** in the XAMPP control panel.
-4. In phpMyAdmin, create a database called `aiu_alumni_portal` and create the tables listed above.
-5. Check the connection settings in `config/db.php` (default: `root` with no password on `localhost`).
-6. Open `http://localhost/AIU-STUDENT-ALUMNI-PORTAL/` in your browser.
+1. Install PHP 8+ and MySQL (for example via [XAMPP](https://www.apachefriends.org/)).
+2. Start **MySQL**, then in phpMyAdmin create a database called `aiu_alumni_portal` with the tables listed above.
+3. Check the connection settings in `config/db.php` (default: `root` with no password on `localhost`).
+4. From the project folder, start PHP's built-in server:
+   ```bash
+   php -S localhost:8000
+   ```
+5. Open `http://localhost:8000/` in your browser.
+
+> Pages link to each other with `../` paths, so the site must be served from the web root (as above), not from a subfolder of `htdocs`.
 
 > **Demo login:** for exhibition demos, any approved account can also log in with the password `demo123` (see `config/auth.php`). The account named `admin` gets the admin role. Remove the `demo123` shortcut before any real deployment.
 
